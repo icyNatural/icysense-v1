@@ -1,0 +1,28 @@
+{
+  "name": "IcySense",
+  "slug": "icysense",
+  "version": "1.0.0",
+  "type": "app",
+  "author": "Chad Hamilton",
+  "one_liner": "A mobile-first on-demand visual scan app with spoken output.",
+  "ui_style": "software-shell",
+  "runtime": "static-site",
+  "settings": {
+    "display_name": "Chad",
+    "alias": "Icy",
+    "use_voice_name": true,
+    "voice_enabled": true
+  },
+  "features": [
+    "Camera preview",
+    "On-demand scan",
+    "Local demo classifier",
+    "Speech synthesis",
+    "Saved identity",
+    "Local history"
+  ],
+  "notes": [
+    "V1 uses a lightweight local demo scan instead of a real AI vision API.",
+    "To make it truly intelligent, swap the demo classifier for a backend or API call."
+  ]
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IcySense</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar glass">
+      <div>
+        <div class="eyebrow">Perception Layer</div>
+        <h1>IcySense</h1>
+      </div>
+      <div class="status-pill" id="voiceStatus">Voice: On</div>
+    </header>
+
+    <main class="grid">
+      <section class="panel camera-panel glass">
+        <div class="panel-head">
+          <h2>Scanner</h2>
+          <span class="subtle">On-demand visual scan</span>
+        </div>
+
+        <div class="camera-frame">
+          <video id="camera" autoplay playsinline muted></video>
+          <canvas id="captureCanvas" hidden></canvas>
+          <div class="scan-overlay">
+            <div class="reticle"></div>
+            <div class="overlay-label">READY</div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="startCameraBtn" class="btn">Start Camera</button>
+          <button id="scanBtn" class="btn btn-primary">Scan</button>
+          <button id="speakBtn" class="btn">Speak Result</button>
+        </div>
+
+        <div class="hint">Tip: open on your phone, allow camera access, then tap <strong>Scan</strong>.</div>
+      </section>
+
+      <section class="panel glass">
+        <div class="panel-head">
+          <h2>Identity</h2>
+          <span class="subtle">Saved locally</span>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            <span>Display Name</span>
+            <input id="displayName" type="text" placeholder="Chad" />
+          </label>
+          <label>
+            <span>Alias</span>
+            <input id="alias" type="text" placeholder="Icy" />
+          </label>
+        </div>
+
+        <label class="toggle-row">
+          <input id="useVoiceName" type="checkbox" checked />
+          <span>Use alias/display name in voice responses</span>
+        </label>
+
+        <label class="toggle-row">
+          <input id="voiceEnabled" type="checkbox" checked />
+          <span>Enable spoken output</span>
+        </label>
+
+        <button id="saveSettingsBtn" class="btn">Save Identity</button>
+      </section>
+
+      <section class="panel result-panel glass">
+        <div class="panel-head">
+          <h2>Scan Result</h2>
+          <span class="subtle" id="scanTime">Waiting</span>
+        </div>
+
+        <div class="result-card">
+          <div class="result-type" id="resultType">No scan yet</div>
+          <div class="result-name" id="resultName">Awaiting input</div>
+          <p class="result-desc" id="resultDescription">
+            Start the camera and scan an object to generate a Pokédex-style explanation.
+          </p>
+          <div class="result-meta" id="resultMeta">Category: —</div>
+        </div>
+      </section>
+
+      <section class="panel glass">
+        <div class="panel-head">
+          <h2>History</h2>
+          <span class="subtle">Recent scans</span>
+        </div>
+        <div id="historyList" class="history-list">
+          <div class="history-empty">No scans saved yet.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
