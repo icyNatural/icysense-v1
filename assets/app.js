@@ -23,59 +23,7 @@ const HISTORY_KEY = 'icysense.history.v1';
 let stream = null;
 let latestResult = null;
 
-const OPENAI_KEY_STORAGE = 'icysense.openai.key.v1';
-const OPENAI_MODEL = 'gpt-4.1-mini';
 
-function getStoredOpenAIKey() {
-  return localStorage.getItem(OPENAI_KEY_STORAGE) || '';
-}
-
-function askForOpenAIKey() {
-  const existing = getStoredOpenAIKey();
-  const key = prompt('Paste your OpenAI API key. It will be saved in this browser for local testing.', existing);
-  if (!key) return '';
-  localStorage.setItem(OPENAI_KEY_STORAGE, key.trim());
-  return key.trim();
-}
-
-function extractResponseText(data) {
-  if (typeof data.output_text === 'string' && data.output_text.trim()) {
-    return data.output_text.trim();
-  }
-
-  const parts = [];
-  for (const item of (data.output || [])) {
-    for (const piece of (item.content || [])) {
-      if (piece.type === 'output_text' && piece.text) {
-        parts.push(piece.text);
-      }
-    }
-  }
-  return parts.join('\n').trim();
-}
-
-function parseVisionJson(text) {
-  const cleaned = text
-    .replace(/^```json\s*/i, '')
-    .replace(/^```\s*/i, '')
-    .replace(/\s*```$/i, '')
-    .trim();
-
-  const parsed = JSON.parse(cleaned);
-
-  return {
-    type: parsed.type || 'Detected Object',
-    name: parsed.name || 'Unknown Item',
-    category: parsed.category || 'General',
-    description: parsed.description || 'No description returned.',
-  };
-}
-
-async function analyzeWithOpenAI(imageDataUrl) {
-  let apiKey = getStoredOpenAIKey();
-  if (!apiKey) {
-    apiKey = askForOpenAIKey();
-  }
 
   if (!apiKey) {
     alert('No API key entered. Falling back to demo scan.');
@@ -219,7 +167,7 @@ async function runScan() {
     return;
   }
 
-  const result = await analyzeWithOpenAI(image);
+  const result = await classifyDemoByBrightness(image);
   const now = new Date();
   latestResult = {
     ...result,
@@ -292,4 +240,5 @@ els.useVoiceName.addEventListener('change', saveSettings);
 
 loadSettings();
 renderHistory();
+
 
